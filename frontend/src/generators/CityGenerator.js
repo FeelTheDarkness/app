@@ -333,12 +333,14 @@ export class CityGenerator {
     
     // Mark streets on grid
     streets.forEach(street => {
-      street.forEach(point => {
-        if (point.x >= 0 && point.x < this.width && 
-            point.y >= 0 && point.y < this.height) {
-          grid[point.y][point.x].street = true;
-        }
-      });
+      if (Array.isArray(street)) {
+        street.forEach(point => {
+          if (point.x >= 0 && point.x < this.width && 
+              point.y >= 0 && point.y < this.height) {
+            grid[point.y][point.x].street = true;
+          }
+        });
+      }
     });
     
     // Generate buildings in each district
