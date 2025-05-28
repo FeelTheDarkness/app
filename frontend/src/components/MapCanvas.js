@@ -60,12 +60,17 @@ const MapCanvas = ({ mapData, mapType, showGrid, gridSize, zoom, offset }) => {
   }, [mapData, mapType, canvasSize, showGrid, gridSize, zoom, offset]);
 
   return (
-    <div className="w-full h-full bg-gray-800 rounded-lg overflow-hidden">
+    <div className="w-full h-full bg-gray-800 rounded-lg overflow-hidden relative">
       <canvas 
         ref={canvasRef}
         className="w-full h-full cursor-move"
         style={{ imageRendering: 'pixelated' }}
       />
+      
+      {/* Map Legend positioned in top-right corner */}
+      <div className="absolute top-4 right-4 z-10">
+        <MapLegend mapType={mapType} mapData={mapData} />
+      </div>
     </div>
   );
 };
