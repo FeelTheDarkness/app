@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
+import MapLegend from './MapLegend';
 
 const MapCanvas = ({ mapData, mapType, showGrid, gridSize, zoom, offset }) => {
   const canvasRef = useRef(null);
